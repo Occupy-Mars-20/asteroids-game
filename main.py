@@ -6,11 +6,15 @@ from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 
 def main():
     pygame.init()
+    clock = pygame.time.Clock()
+    dt = 0.0
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     while True:
         log_state()
         for event in pygame.event.get():
             pass
+        clock.tick(60)
+        dt = clock.tick(60) / 1000
         screen.fill("black")
         pygame.display.flip()
         for event in pygame.event.get():
