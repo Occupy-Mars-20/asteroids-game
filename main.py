@@ -1,3 +1,5 @@
+from posix import kill
+
 import pygame
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_state
@@ -6,7 +8,6 @@ from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from logger import log_event
 import sys
-
 from shot import Shot
 
 
@@ -39,6 +40,13 @@ def main() -> None:
                 return
 
         updatable.update(dt)
+
+        for asteroid in asteroids:
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    asteroid.split()
+                    shot.kill()
 
         for asteroid in asteroids:
             if asteroid.collides_with(player):
